@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — A New Chapter Begins</title>
+  <meta name="description" content="A cinematic luxury New Year 2027 celebration experience with neon fireworks, red roses and heartfelt wishes, crafted by Ankur Bhar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Marcellus&family=Orbitron:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+
+/* ===== Layered canvas backgrounds ===== */
+  <canvas id="starfield" aria-hidden="true"></canvas>
+  <canvas id="clouds" aria-hidden="true"></canvas>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div id="dust" aria-hidden="true"></div>
+  <div id="screenGlow" aria-hidden="true"></div>
+  <div id="vignette" aria-hidden="true"></div>
+
+  <!-- ===== Responsive navigation ===== -->
+  <nav id="topnav" aria-label="Main navigation">
+    <div class="nav-brand">NYE <span>·</span> 2027</div>
+    <button id="navToggle" class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul id="navLinks">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#wishes">Wishes</a></li>
+      <li><a href="#envelopeSection">Letter</a></li>
+      <li><a href="#finale">Finale</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button id="musicBtn" class="icon-btn" aria-label="Play celebration music" title="Play / pause music">
+        <svg id="iconMusicOff" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+        <svg id="iconMusicOn" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="hidden"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </button>
+      <button id="restartBtn" class="icon-btn" aria-label="Restart celebration" title="Restart the celebration">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===== Opening screen ===== -->
+    <section id="hero">
+      <div class="hero-inner">
+        <p class="eyebrow">A New Chapter Begins</p>
+        <h1 class="year-title" aria-label="2027">
+          <span>2</span><span>0</span><span>2</span><span>7</span>
+        </h1>
+        <p class="hero-from">with love, from <strong>ANKUR BHAR</strong></p>
+        <div class="rule-line"><span class="rule"></span><span class="rule-gem">✦</span><span class="rule"></span></div>
+
+        <!-- Live countdown to Jan 1, 2027 -->
+        <div id="countdown" class="countdown" aria-live="polite">
+          <p class="countdown-label">Counting down to midnight · January 1, 2027</p>
+          <div class="countdown-grid">
+            <div class="cd-cell"><span class="cd-num" id="cdDays">00</span><span class="cd-unit">Days</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-cell"><span class="cd-num" id="cdHours">00</span><span class="cd-unit">Hours</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-cell"><span class="cd-num" id="cdMins">00</span><span class="cd-unit">Minutes</span></div>
+            <div class="cd-sep">:</div>
+            <div class="cd-cell"><span class="cd-num" id="cdSecs">00</span><span class="cd-unit">Seconds</span></div>
+          </div>
+        </div>
+
+        <!-- Shown once 2027 has arrived -->
+        <p id="arrivalMsg" class="arrival-msg hidden">Welcome to 2027 — the celebration has begun.</p>
+
+        <button id="celebrateBtn" class="btn-gold">✨ CELEBRATE 2027 ✨</button>
+
+        <div class="clock-wrap">
+          <span class="clock-dot"></span>
+          <span id="liveClock" class="live-clock" aria-label="Current time">00:00:00</span>
+          <span class="clock-tz" id="clockTz"></span>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ===== Envelope: tap to open — the envelope vanishes and the wish card floats free ===== -->
+    <section id="envelopeSection">
+      <div class="section-inner reveal">
+        <p class="eyebrow">A Letter Sealed in Red</p>
+        <h2 class="section-title">You've Received a New Year Letter</h2>
+        <div class="rule-line"><span class="rule"></span><span class="rule-gem">✦</span><span class="rule"></span></div>
+
+        <div class="envelope-stage">
+          <!-- Bouquet of red roses beside the envelope -->
+          <div class="bouquet" id="bouquet" aria-hidden="true">
+            <svg viewBox="0 0 220 300" width="170" height="230">
+              <defs>
+                <radialGradient id="petalR" cx="50%" cy="38%" r="75%">
+                  <stop offset="0%" stop-color="#ff8a95"/>
+                  <stop offset="45%" stop-color="#e0243c"/>
+                  <stop offset="100%" stop-color="#6e0a1b"/>
+                </radialGradient>
+                <linearGradient id="wrapG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0e1a44"/>
+                  <stop offset="100%" stop-color="#070c22"/>
+                </linearGradient>
+              </defs>
+              <!-- stems -->
+              <path d="M110 300 C 108 240, 100 200, 78 160" stroke="#3d6b44" stroke-width="3.5" fill="none"/>
+              <path d="M110 300 C 110 240, 112 195, 110 150" stroke="#3d6b44" stroke-width="3.5" fill="none"/>
+              <path d="M110 300 C 112 240, 122 200, 142 160" stroke="#3d6b44" stroke-width="3.5" fill="none"/>
+              <path d="M110 300 C 100 250, 70 220, 48 195" stroke="#3d6b44" stroke-width="3.5" fill="none"/>
+              <path d="M110 300 C 120 250, 150 220, 172 195" stroke="#3d6b44" stroke-width="3.5" fill="none"/>
+              <!-- leaves -->
+              <path d="M100 230 Q 80 222, 70 205 Q 92 208, 102 224 Z" fill="#2f5a38"/>
+              <path d="M120 230 Q 140 222, 150 205 Q 128 208, 118 224 Z" fill="#2f5a38"/>
+              <!-- red roses: layered petals with a neon rim -->
+              <g stroke="rgba(255, 96, 116, 0.55)" stroke-width="1">
+                <circle cx="48" cy="185" r="24" fill="url(#petalR)"/>
+                <circle cx="172" cy="185" r="24" fill="url(#petalR)"/>
+                <circle cx="78" cy="140" r="27" fill="url(#petalR)"/>
+                <circle cx="142" cy="140" r="27" fill="url(#petalR)"/>
+                <circle cx="110" cy="118" r="32" fill="url(#petalR)"/>
+              </g>
+              <!-- petal spirals for realism -->
+              <g stroke="#7a0c1d" stroke-width="1.6" fill="none" stroke-linecap="round">
+                <path d="M48 185 m-13 0 a13 13 0 1 1 26 0 a9 9 0 1 0 -18 0 a5 5 0 1 1 10 0"/>
+                <path d="M172 185 m-13 0 a13 13 0 1 1 26 0 a9 9 0 1 0 -18 0 a5 5 0 1 1 10 0"/>
+                <path d="M78 140 m-15 0 a15 15 0 1 1 30 0 a10 10 0 1 0 -20 0 a5 5 0 1 1 10 0"/>
+                <path d="M142 140 m-15 0 a15 15 0 1 1 30 0 a10 10 0 1 0 -20 0 a5 5 0 1 1 10 0"/>
+                <path d="M110 118 m-18 0 a18 18 0 1 1 36 0 a12 12 0 1 0 -24 0 a6 6 0 1 1 12 0"/>
+              </g>
+              <!-- neon highlights -->
+              <g stroke="rgba(255, 190, 200, 0.85)" stroke-width="1.4" fill="none" stroke-linecap="round">
+                <path d="M60 106 q 8 -5 16 -1"/>
+                <path d="M150 96 q 8 -4 15 1"/>
+                <path d="M96 96 q 7 -6 15 -3"/>
+              </g>
+              <!-- wrap + ribbon -->
+              <path d="M70 235 L150 235 L138 300 L82 300 Z" fill="url(#wrapG)" stroke="rgba(62, 230, 255, 0.45)" stroke-width="1.5"/>
+              <rect x="76" y="248" width="68" height="9" rx="4.5" fill="#e0243c" stroke="rgba(255, 120, 135, 0.7)" stroke-width="1"/>
+            </svg>
+            <span class="bouquet-glow"></span>
+          </div>
+
+          <!-- The sealed envelope: opens, then dissolves away -->
+          <div class="env-wrap">
+            <button id="envelope" class="envelope" aria-expanded="false" aria-label="Open the New Year letter">
+              <span class="env-back"></span>
+              <span class="env-flap"></span>
+              <span class="env-front"></span>
+              <span class="env-seal">✦</span>
+              <span class="env-hint">Tap to open</span>
+            </button>
+            <button id="reopenLetter" class="btn-ghost hidden">Open the Letter Again</button>
+          </div>
+        </div>
+        <p class="envelope-caption">Tap the envelope to break the seal — your wish card will rise and float.</p>
+      </div>
+    </section>
+
+    <!-- ===== Personal wishes ===== -->
+    <section id="wishes">
+      <div class="section-inner reveal">
+        <p class="eyebrow">With Warmest Wishes</p>
+        <h2 class="section-title">A Message for Your New Year</h2>
+        <div class="rule-line"><span class="rule"></span><span class="rule-gem">✦</span><span class="rule"></span></div>
+        <div class="wish-card">
+          <p>May this New Year bring you endless happiness, countless opportunities, beautiful memories, and the courage to chase every dream. Leave behind the worries of yesterday and welcome tomorrow with hope, confidence, and a smile.</p>
+          <p>Here's to 365 new opportunities, 12 new chapters, and countless reasons to celebrate.</p>
+          <p class="wish-signature">Wishing You and Your Loved Ones a Wonderful, Successful and Prosperous 2027!</p>
+          <p class="wish-from">— With love, from <strong>ANKUR BHAR</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Grand finale ===== -->
+    <section id="finale">
+      <div class="section-inner reveal">
+        <p class="eyebrow">The Grand Finale</p>
+        <h2 class="section-title" id="hnyTitle">Happy New Year</h2>
+        <p class="finale-subtitle">Welcome to 2027 – A Year of New Dreams, New Hopes &amp; New Beginnings.</p>
+        <div class="finale-actions">
+          <button id="grandShowBtn" class="btn-gold">✨ CELEBRATE 2027 ✨</button>
+          <button id="restartBtn2" class="btn-ghost">Restart the Celebration</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter">
+    <div class="rule-line"><span class="rule"></span><span class="rule-gem">✦</span><span class="rule"></span></div>
+    <p>Made with <span class="heart">❤</span> to welcome 2027</p>
+    <p class="footer-from">A celebration crafted by <strong>ANKUR BHAR</strong></p>
+  </footer>
+
+  <!-- ===== Floating wish card (appears after the envelope vanishes) ===== -->
+  <div id="wishFloat" class="hidden" role="dialog" aria-label="New Year wish card">
+    <div class="wish-float-card">
+      <button id="wishFloatClose" class="float-close" aria-label="Close the letter">✕</button>
+      <span class="env-letter-eyebrow">A New Year Letter</span>
+      <span class="env-letter-title">For You</span>
+      <span class="env-letter-rule"></span>
+      <p>May this New Year bring you endless happiness, countless opportunities, beautiful memories, and the courage to chase every dream. Leave behind the worries of yesterday and welcome tomorrow with hope, confidence, and a smile.</p>
+      <p>Here's to 365 new opportunities, 12 new chapters, and countless reasons to celebrate.</p>
+      <span class="env-letter-from">With love, from ANKUR BHAR</span>
+    </div>
+  </div>
+
+  <!-- ===== Cinematic 3-2-1 intro (plays once on load) ===== -->
+  <div id="introOverlay" aria-hidden="true">
+    <div class="intro-content">
+      <span id="introNum" class="intro-num">3</span>
+      <h3 id="introTitle" class="intro-title hidden">HAPPY NEW YEAR</h3>
+      <p id="introSub" class="intro-sub hidden">Welcome to 2027 — with love, from ANKUR BHAR</p>
+    </div>
+  </div>
+
+  <!-- ===== Cinematic overlay sequence (hidden until triggered) ===== -->
+  <div id="grandOverlay" class="hidden" aria-hidden="true">
+    <div class="grand-content">
+      <h2 class="grand-year">2027</h2>
+      <h3 class="grand-title">HAPPY NEW YEAR</h3>
+      <p class="grand-sub">Welcome to 2027 – A Year of New Dreams, New Hopes &amp; New Beginnings.</p>
+    </div>
+  </div>
+
+  <!-- Congratulation toast after the Celebrate button -->
+  <div id="congratsToast" class="hidden" aria-live="polite">
+    <p class="congrats-line1">Cheers to you!</p>
+    <p class="congrats-line2">May 2027 sparkle with joy, luck and laughter.</p>
+  </div>
+
+  <script type="module" src="/script.js"></script>
+</body>
+</html>
